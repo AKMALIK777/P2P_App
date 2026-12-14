@@ -1,72 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P2P Class Chat</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PeerConnect - P2P App</title>
+
+    <link rel="stylesheet" href="Style.css">
 </head>
+
 <body>
 
-<!-- Join screen -->
-<div id="joinView">
-  <div class="topbar">
-    <span class="brand">P2P Class Chat</span>
-  </div>
+    <div class="app-container">
 
-  <main class="join">
-    <h1>Join a room</h1>
-    <p class="lead">Anyone who enters the same room name can chat with you. Messages go straight between browsers and aren't saved anywhere.</p>
+        <header>
+            <h1>PeerConnect</h1>
+            <p>Simple Peer-to-Peer Communication App</p>
+        </header>
 
-    <form id="joinForm" novalidate>
-      <label for="nameInput">Your name</label>
-      <input id="nameInput" maxlength="30" autocomplete="nickname" placeholder="e.g. Yogesh">
+        <main>
 
-      <label for="roomInput">Room name</label>
-      <input id="roomInput" maxlength="60" autocomplete="off" spellcheck="false" placeholder="e.g. frontend">
+            <!-- User Information -->
+            <section class="card">
 
-      <label for="passInput">Password <span class="optional">(optional)</span></label>
-      <input id="passInput" type="password" autocomplete="off">
-      <p class="hint">If you set one, everyone in the room has to type the same password.</p>
+                <h2>Your Peer</h2>
 
-      <button type="submit" class="primary" id="joinBtn">Join room</button>
-      <p class="error" id="joinError" role="alert"></p>
-    </form>
+                <p>
+                    Peer ID:
+                    <span id="peerId">Not Generated</span>
+                </p>
 
-    <p class="footnote">Trying it on your own? Open this page in two tabs and join the same room.</p>
-  </main>
-</div>
+                <button id="generateBtn">
+                    Generate Peer ID
+                </button>
 
-<!-- Chat screen -->
-<div id="chatView" hidden>
-  <aside class="sidebar">
-    <div class="brand-bar">
-      <span class="brand">P2P Class Chat</span>
+            </section>
+
+
+            <!-- Connect Peer -->
+            <section class="card">
+
+                <h2>Connect to Peer</h2>
+
+                <input
+                    type="text"
+                    id="remotePeerId"
+                    placeholder="Enter Peer ID"
+                >
+
+                <button id="connectBtn">
+                    Connect
+                </button>
+
+                <p id="status">
+                    Status: Not Connected
+                </p>
+
+            </section>
+
+
+            <!-- Chat -->
+            <section class="card chat-card">
+
+                <h2>P2P Chat</h2>
+
+                <div id="chatBox" class="chat-box">
+
+                    <p class="system-message">
+                        Generate your Peer ID to start.
+                    </p>
+
+                </div>
+
+                <div class="message-input">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Enter message..."
+                    >
+
+                    <button id="sendBtn">
+                        Send
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>PeerConnect | Frontend P2P Project</p>
+        </footer>
+
     </div>
-    <h2>Online <span id="peopleCount">1</span></h2>
-    <ul id="peopleList"></ul>
-  </aside>
 
-  <section class="main">
-    <header>
-      <div class="room-info">
-        <strong id="roomTitle"></strong>
-        <span id="status"></span>
-      </div>
-      <button type="button" id="copyLinkBtn">Invite link</button>
-      <button type="button" id="leaveBtn">Leave</button>
-    </header>
-
-    <div id="messages" role="log" aria-live="polite"></div>
-
-    <form id="sendForm" class="composer">
-      <input id="msgInput" maxlength="2000" autocomplete="off" placeholder="Write a message" aria-label="Message">
-      <button type="submit" class="primary">Send</button>
-    </form>
-  </section>
-</div>
+    <script src="App.js"></script>
 
 </body>
 </html>
